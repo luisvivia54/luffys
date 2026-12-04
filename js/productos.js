@@ -1,0 +1,69 @@
+/* =====================================================================
+   LUFFY'S WORKSHOP — CATEGORÍAS Y COPIA DE RESPALDO DEL CATÁLOGO
+   ---------------------------------------------------------------------
+   El catálogo real vive en tu Google Sheet, pestaña "Catálogo web".
+   La página lo lee al cargar (config.js → catalogo.csvUrl). Si no hay
+   internet, la URL está vacía o Google tarda, se usa esta copia.
+   Para actualizar la copia: descarga la pestaña como CSV y pega las
+   filas aquí, o pídeselo a Claude. Columnas, en orden:
+
+   id · publicar · en carta · nombre · categoria · precio · stock ·
+   variantes · descripcion · medidas · para quien · imagenes ·
+   destacado · nuevo · mas vendido · nombre corto · es kit · incluye
+
+   - publicar: TRUE para que aparezca en la tienda (también necesita precio).
+   - en carta: TRUE para que salga en la Carta a Santa (sin precio).
+   - stock vacío = 0 = Agotado. variantes, para quien, imagenes e
+     incluye van separados por coma.
+   - imagenes: rutas como img/productos/owala-rosa.webp. Vacío = se usa
+     la ilustración de su categoría.
+   ===================================================================== */
+
+window.LW_CATEGORIAS = [
+  { id: "calendarios", nombre: "Calendarios de adviento", imagen: "img/categorias/calendarios.svg", frase: "Una sorpresa por día" },
+  { id: "squishies", nombre: "Squishies", imagen: "img/categorias/squishies.svg", frase: "Para apachurrar sin culpa" },
+  { id: "belleza", nombre: "Belleza y accesorios", imagen: "img/categorias/belleza.svg", frase: "Brillos, aretes y apapachos" },
+  { id: "termos", nombre: "Termos y tazas", imagen: "img/categorias/termos.svg", frase: "Calientito toda la jornada" },
+  { id: "regalitos", nombre: "Más regalitos", imagen: "img/categorias/regalitos.svg", frase: "Detalles que sí se usan" },
+];
+
+// "kits" es categoría de filtro, pero no tiene tarjeta en la portada
+window.LW_CATEGORIA_KITS = { id: "kits", nombre: "Kits y combos" };
+
+window.LW_PARA_QUIEN = {
+  intercambio: "Para intercambio",
+  pareja: "Para tu pareja",
+  amigos: "Para amigos",
+  oficina: "Para la oficina",
+};
+
+// Copia de la pestaña "Catálogo web" (4 de diciembre de 2026). La primera fila son los encabezados.
+window.LW_CATALOGO_RESPALDO = [
+  ["id", "publicar", "en carta", "nombre", "categoria", "precio", "stock", "variantes", "descripcion", "medidas", "para quien", "imagenes", "destacado", "nuevo", "mas vendido", "nombre corto", "es kit", "incluye"],
+  ["cal-12", "TRUE", "TRUE", "Calendario de adviento 12 días", "calendarios", "1100", "2", "", "Doce sorpresas: eye pads, Butter wax, NYX Click, beauty blender, calcetas, Summer Fridays, squishy, crema de manos, aretes, squishy de pan, pinza y brazalete.", "12 productos", "pareja, amigos", "", "TRUE", "FALSE", "FALSE", "Calendario 12 días", "FALSE", ""],
+  ["cal-6", "TRUE", "TRUE", "Calendario de adviento 6 días", "calendarios", "650", "6", "", "Sorpresas de belleza y squishies: aretes, eye pad, esponja, Summer Fridays, NYX Plump y squishies.", "", "pareja, amigos", "", "TRUE", "FALSE", "FALSE", "Calendario 6 días", "FALSE", ""],
+  ["cal-squishies", "FALSE", "TRUE", "Calendario de adviento de squishies", "calendarios", "600", "", "", "Puros squishies: Butter, pan, paleta y más.", "", "intercambio, amigos", "", "TRUE", "FALSE", "FALSE", "Calendario squishies", "FALSE", ""],
+  ["collar", "FALSE", "FALSE", "Collar", "belleza", "300", "", "Plateado, Dorado con cruz, Dorado 3, Dorado 2", "", "", "pareja, amigos", "", "FALSE", "FALSE", "FALSE", "", "FALSE", ""],
+  ["pulsera", "FALSE", "FALSE", "Pulsera", "belleza", "300", "", "", "", "", "pareja, amigos", "", "FALSE", "FALSE", "FALSE", "", "FALSE", ""],
+  ["pulsera-perla", "FALSE", "FALSE", "Pulsera perla o dorada", "belleza", "200", "", "Perla, Dorada", "", "", "pareja, amigos", "", "FALSE", "FALSE", "FALSE", "", "FALSE", ""],
+  ["aretes", "FALSE", "FALSE", "Aretes", "belleza", "200", "", "Plateados, Dorados", "", "", "pareja, amigos", "", "FALSE", "FALSE", "FALSE", "", "FALSE", ""],
+  ["nyx-plump", "FALSE", "FALSE", "NYX Lip Plump", "belleza", "300", "", "", "Brillo de labios NYX.", "", "pareja, amigos", "", "FALSE", "FALSE", "FALSE", "", "FALSE", ""],
+  ["nyx-click", "FALSE", "FALSE", "NYX Click lip gloss", "belleza", "208", "", "", "Brillo de labios NYX. Promoción: 3 por $277.", "", "pareja, amigos, intercambio", "", "FALSE", "FALSE", "FALSE", "", "FALSE", ""],
+  ["eye-pads", "FALSE", "FALSE", "Eye pads", "belleza", "100", "", "", "Parches para ojos.", "", "pareja, amigos", "", "FALSE", "FALSE", "FALSE", "", "FALSE", ""],
+  ["summer-fridays", "FALSE", "FALSE", "Summer Fridays", "belleza", "125", "", "", "Bálsamo de labios Summer Fridays.", "", "pareja, amigos", "", "FALSE", "FALSE", "FALSE", "", "FALSE", ""],
+  ["beauty-blender", "FALSE", "FALSE", "Esponja beauty blender", "belleza", "", "", "", "", "", "intercambio, amigos", "", "FALSE", "FALSE", "FALSE", "", "FALSE", ""],
+  ["crema-manos", "FALSE", "FALSE", "Crema de manos coreana", "belleza", "", "", "", "", "", "intercambio, oficina", "", "FALSE", "FALSE", "FALSE", "", "FALSE", ""],
+  ["pinza", "FALSE", "TRUE", "Pinza para el cabello", "belleza", "", "", "", "", "", "intercambio, amigos", "", "FALSE", "FALSE", "FALSE", "", "FALSE", ""],
+  ["calcetas", "FALSE", "TRUE", "Calcetas navideñas", "regalitos", "100", "", "", "Calcetas navideñas Cozy stocking.", "", "intercambio, oficina, amigos", "", "FALSE", "FALSE", "FALSE", "", "FALSE", ""],
+  ["tren", "FALSE", "TRUE", "Tren", "regalitos", "", "", "", "", "", "intercambio", "", "FALSE", "FALSE", "FALSE", "", "FALSE", ""],
+  ["squishy-butter", "FALSE", "TRUE", "Squishy Butter", "squishies", "100", "", "", "", "", "intercambio, amigos", "", "FALSE", "FALSE", "FALSE", "", "FALSE", ""],
+  ["squishy-pan", "FALSE", "TRUE", "Squishy de pan", "squishies", "", "", "", "", "", "intercambio, amigos", "", "FALSE", "FALSE", "FALSE", "", "FALSE", ""],
+  ["squishy-comida", "FALSE", "TRUE", "Squishy de comida", "squishies", "", "", "Paleta, Hamburguesa", "", "", "intercambio, amigos", "", "FALSE", "FALSE", "FALSE", "", "FALSE", ""],
+  ["squishy", "FALSE", "TRUE", "Squishy", "squishies", "", "", "", "", "", "intercambio, amigos", "", "FALSE", "FALSE", "FALSE", "", "FALSE", ""],
+  ["squishy-gigante", "FALSE", "TRUE", "Squishy gigante", "squishies", "", "", "", "", "", "amigos, pareja", "", "FALSE", "FALSE", "FALSE", "", "FALSE", ""],
+  ["owala", "FALSE", "TRUE", "Vaso Owala", "termos", "", "0", "Azul con blanco, Rosa, Aqua con rosa, Rosa palo", "", "", "pareja, amigos, oficina", "", "FALSE", "FALSE", "FALSE", "", "FALSE", ""],
+  ["owala-popote", "FALSE", "TRUE", "Vaso Owala con popote", "termos", "", "0", "Rosa pastel, Aqua, Marino, Azul claro", "", "", "pareja, amigos, oficina", "", "FALSE", "FALSE", "FALSE", "", "FALSE", ""],
+  ["taza-osito", "FALSE", "TRUE", "Taza de osito", "termos", "", "0", "Blanco, Azul", "", "", "intercambio, oficina", "", "FALSE", "FALSE", "FALSE", "", "FALSE", ""],
+  ["taza-muneco", "FALSE", "TRUE", "Taza muñeco de nieve", "termos", "", "", "", "", "", "intercambio, oficina", "", "FALSE", "FALSE", "FALSE", "", "FALSE", ""],
+  ["taza-lisa", "FALSE", "TRUE", "Taza lisa", "termos", "", "0", "Rosa, Blanca", "", "", "intercambio, oficina", "", "FALSE", "FALSE", "FALSE", "", "FALSE", ""]
+];
