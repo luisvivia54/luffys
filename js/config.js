@@ -10,7 +10,7 @@ window.LW_CONFIG = {
   negocio: {
     nombre: "Luffy's Workshop",
     ciudad: "CDMX",
-    url: "https://tu-dominio.com", // EJEMPLO: tu dominio final (lo usa el botón de compartir)
+    url: "https://luffysworkshop.netlify.app", // dominio final (lo usa el botón de compartir)
   },
 
   // Catálogo en Google Sheets (pestaña "Catálogo web").
@@ -18,7 +18,7 @@ window.LW_CONFIG = {
   // "Valores separados por comas (.csv)" → Publicar, y pega aquí la URL.
   // Vacío = se usa la copia de js/productos.js.
   catalogo: {
-    csvUrl: "",
+    csvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQiX4SxJCxpIRuuYYIQDuiS8AckSppUAXUEXku0e_ilQHeg-N2024WSPqE2VtyyFIcqNsrOHJqxUKeA/pub?gid=7001&single=true&output=csv",
   },
 
   contacto: {
