@@ -73,7 +73,7 @@
 
   <!-- Aviso visible solo mientras config.js tenga datos de ejemplo -->
   <div class="demo-aviso" id="demo-aviso" hidden>
-    Modo demo: el WhatsApp, la CLABE y los puntos de entrega son de ejemplo. Cámbialos en <code>js/config.js</code>.
+    Modo demo: el WhatsApp o la CLABE son de ejemplo. Cámbialos en <code>js/config.js</code>.
   </div>
 
   <!-- 1. BARRA DE ANUNCIO CON CUENTA REGRESIVA -->
@@ -111,6 +111,7 @@
           <li data-carta-ui><a href="#carta-santa" data-carta>Carta a Santa</a></li>
           <li><a href="#como-comprar">Cómo comprar</a></li>
           <li><a href="#pagos">Pagos</a></li>
+          <li><a href="#entregas">Entregas</a></li>
           <li><a href="#contacto">Contacto</a></li>
         </ul>
       </nav>
@@ -322,8 +323,8 @@
         <ol class="pasos">
           <li><svg class="paso-ico" aria-hidden="true"><use href="#p-elige"/></svg><h3>Elige tu regalo</h3><p>Revisa el catálogo y toca “Lo quiero” en lo que te guste.</p></li>
           <li><svg class="paso-ico" aria-hidden="true"><use href="#p-escribe"/></svg><h3>Escríbenos por WhatsApp</h3><p>El mensaje ya va escrito con el producto. Te confirmamos disponibilidad y entrega.</p></li>
-          <li><svg class="paso-ico" aria-hidden="true"><use href="#p-paga"/></svg><h3>Haz tu transferencia</h3><p>Deposita o transfiere y mándanos el comprobante para apartar.</p></li>
-          <li><svg class="paso-ico" aria-hidden="true"><use href="#p-recibe"/></svg><h3>Recoge o recibe tu pedido</h3><p>En un punto de entrega o a domicilio en CDMX.</p></li>
+          <li><svg class="paso-ico" aria-hidden="true"><use href="#p-paga"/></svg><h3>Haz tu transferencia</h3><p>Transfiere y mándanos el comprobante para apartar.</p></li>
+          <li><svg class="paso-ico" aria-hidden="true"><use href="#p-recibe"/></svg><h3>Recoge tu pedido</h3><p>En el Tec CCM, Del Valle, Mitikah o Perisur. Sin costo.</p></li>
         </ol>
         <div class="centro"><a class="btn" href="#catalogo">Elegir mi regalo</a></div>
       </div>
@@ -334,7 +335,7 @@
       <div class="contenedor pagos">
         <div class="pagos-copy">
           <h2 id="pagos-titulo">Datos para tu transferencia</h2>
-          <p>Toca “Copiar” y pégalo en la app de tu banco. Aceptamos transferencia SPEI y depósito en ventanilla.</p>
+          <p>Toca “Copiar” y pégalo en la app de tu banco. Aceptamos transferencia SPEI desde cualquier banco.</p>
           <p class="nota-fuerte">Envía tu comprobante por WhatsApp para apartar tu pedido.</p>
           <a class="btn" data-wa="comprobante" href="#" target="_blank" rel="noopener">
             <svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>Enviar comprobante
@@ -348,7 +349,7 @@
           <dl>
             <div class="dato"><dt>Banco</dt><dd id="pago-banco">—</dd><button class="copiar" type="button" data-copiar="banco">Copiar</button></div>
             <div class="dato"><dt>Titular</dt><dd id="pago-titular">—</dd><button class="copiar" type="button" data-copiar="titular">Copiar</button></div>
-            <div class="dato"><dt>CLABE</dt><dd id="pago-clabe" class="clabe">—</dd><button class="copiar" type="button" data-copiar="clabe">Copiar</button></div>
+            <div class="dato dato--ancho"><dt>CLABE</dt><dd id="pago-clabe" class="clabe">—</dd><button class="copiar" type="button" data-copiar="clabe">Copiar</button></div>
           </dl>
           <p class="sr" id="copiado-aviso" aria-live="polite"></p>
         </div>
@@ -359,8 +360,8 @@
     <section class="seccion banda-crema" id="entregas" aria-labelledby="entregas-titulo">
       <div class="contenedor">
         <div class="seccion-cabeza">
-          <h2 id="entregas-titulo">Entregas en CDMX</h2>
-          <p>Escoge el punto que te quede o te lo llevamos. Los datos de abajo son de ejemplo hasta que los actualices.</p>
+          <h2 id="entregas-titulo">Dónde te lo entregamos</h2>
+          <p>Escoge el punto que más te quede. La entrega es gratis y el día y la hora los acordamos por WhatsApp.</p>
         </div>
         <div class="limite" id="limite">
           <svg class="ico" aria-hidden="true"><use href="#i-reloj"/></svg>
@@ -372,27 +373,33 @@
             <ul class="lista-lugares" id="puntos"></ul>
           </div>
           <div class="bloque">
-            <h3>Zonas y costo de envío</h3>
-            <table class="tabla-zonas"><caption class="sr">Costo de envío por zona</caption><tbody id="zonas"></tbody></table>
-          </div>
-          <div class="bloque">
-            <h3>Horarios</h3>
+            <h3>Costo y horario</h3>
+            <p class="entrega-costo">Entrega <strong id="entregas-costo">gratis</strong> en cualquiera de los puntos.</p>
             <p id="entregas-horario"></p>
-            <p id="entregas-tiempo"></p>
-            <a class="btn btn--linea" data-wa="zona" href="#" target="_blank" rel="noopener">Preguntar por mi zona</a>
+            <p class="nota-suave">Por ahora no hacemos envíos a domicilio.</p>
+            <a class="btn btn--linea" data-wa="entrega" href="#" target="_blank" rel="noopener">Acordar mi entrega</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 13. CONFIANZA: reseñas reales + política de cambios -->
+    <!-- 13. FOTOS (carrusel editable desde la pestaña "Carrusel" de la hoja) + política de cambios -->
     <section class="seccion" id="confianza" aria-labelledby="conf-titulo">
       <div class="contenedor">
-        <div class="seccion-cabeza">
-          <h2 id="conf-titulo">Regalitos que ya llegaron a su casa</h2>
-          <p>Aquí solo publicamos fotos y comentarios reales de clientes.</p>
+        <div class="seccion-cabeza seccion-cabeza--fila">
+          <div>
+            <h2 id="conf-titulo">Míralos de cerca</h2>
+            <p>Fotos de lo que tenemos hoy en el taller.</p>
+          </div>
+          <div class="carrusel-ctrl">
+            <button class="redondo" type="button" data-fotos="-1" aria-label="Foto anterior"><svg class="ico" aria-hidden="true"><use href="#i-izq"/></svg></button>
+            <button class="redondo" type="button" data-fotos="1" aria-label="Foto siguiente"><svg class="ico" aria-hidden="true"><use href="#i-der"/></svg></button>
+          </div>
         </div>
-        <div id="resenas"></div>
+      </div>
+      <div class="fotos" id="fotos" tabindex="0" aria-roledescription="carrusel" aria-label="Fotos de los regalos"></div>
+      <div class="fotos-puntos" id="fotos-puntos" role="group" aria-label="Elegir foto"></div>
+      <div class="contenedor">
 
         <div class="politica">
           <h3>Política de cambios</h3>
@@ -414,8 +421,8 @@
             <p>Escríbenos por WhatsApp con el producto que quieres. Te confirmamos que hay y lo apartamos en cuanto nos mandes el comprobante de pago. Sin pago no podemos apartar, porque las piezas son pocas y vuelan.</p>
           </details>
           <details>
-            <summary>¿En cuánto tiempo me llega?</summary>
-            <p><span data-dato="entregasTiempo">Entregamos de 1 a 3 días después de tu pago</span>. Para recibir antes del <span data-dato="entregaAntesDe">24 de diciembre</span>, pide a más tardar el <span data-dato="fechaLimiteLarga">20 de diciembre</span>.</p>
+            <summary>¿Cuándo y dónde me lo entregan?</summary>
+            <p><span data-dato="entregasTiempo">Te entregamos en cuanto acordemos día y hora, después de tu pago</span>, en el Tec CCM, Del Valle, Mitikah o Perisur. Para recibir antes del <span data-dato="entregaAntesDe">24 de diciembre</span>, pide a más tardar el <span data-dato="fechaLimiteLarga">20 de diciembre</span>.</p>
           </details>
           <details>
             <summary>¿Venden al mayoreo para intercambios u oficinas?</summary>
@@ -431,7 +438,7 @@
           </details>
           <details>
             <summary>¿Qué formas de pago aceptan?</summary>
-            <p>Transferencia SPEI y depósito. Los datos están en la sección de pagos, con botón para copiarlos.</p>
+            <p>Transferencia SPEI desde cualquier banco. Los datos están en la sección de pagos, con botón para copiarlos.</p>
           </details>
         </div>
       </div>
@@ -453,12 +460,12 @@
         <ul class="pie-lista">
           <li><svg class="ico" aria-hidden="true"><use href="#i-tel"/></svg><a id="pie-tel" href="#">Llamar</a></li>
           <li><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg><a id="pie-wa" data-wa="general" href="#" target="_blank" rel="noopener">WhatsApp</a></li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-camara"/></svg><a id="pie-ig" href="#" target="_blank" rel="noopener">Instagram</a></li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-nota"/></svg><a id="pie-tt" href="#" target="_blank" rel="noopener">TikTok</a></li>
+          <li id="pie-ig-li"><svg class="ico" aria-hidden="true"><use href="#i-camara"/></svg><a id="pie-ig" href="#" target="_blank" rel="noopener">Instagram</a></li>
+          <li id="pie-tt-li"><svg class="ico" aria-hidden="true"><use href="#i-nota"/></svg><a id="pie-tt" href="#" target="_blank" rel="noopener">TikTok</a></li>
         </ul>
       </div>
       <div>
-        <h2 class="pie-titulo">Horario y zona</h2>
+        <h2 class="pie-titulo">Horario y entregas</h2>
         <ul class="pie-lista">
           <li><svg class="ico" aria-hidden="true"><use href="#i-reloj"/></svg><span id="pie-horario"></span></li>
           <li><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span id="pie-zona"></span></li>
@@ -472,7 +479,7 @@
           <li data-carta-ui><a href="#carta-santa" data-carta>Carta a Santa</a></li>
           <li><a href="#como-comprar">Cómo comprar</a></li>
           <li><a href="#pagos">Pagos</a></li>
-          <li data-carta-ui><a href="#carta-santa" data-carta>Carta a Santa</a></li>
+          <li><a href="#entregas">Entregas</a></li>
           <li><a href="#faq">Preguntas frecuentes</a></li>
         </ul>
       </div>

@@ -215,7 +215,7 @@
             <label><input type="radio" name="cs-parentesco" value="papa"><span>Papá</span></label>
             <label><input type="radio" name="cs-parentesco" value="tutor"><span>Tutor(a)</span></label>
           </fieldset>
-          <label class="cs-campo"><span>Zona de entrega <small>(opcional)</small></span>
+          <label class="cs-campo"><span>Punto de entrega <small>(opcional)</small></span>
             <select id="cs-a-zona"><option value="">Elegir después</option>${zonas}</select>
           </label>
           <label class="cs-campo"><span>Presupuesto <small>(opcional)</small></span>
@@ -297,7 +297,7 @@
     <h3>Quién es responsable</h3>
     <p>${esc(P.responsable || NEGOCIO)}, con domicilio en ${esc(P.domicilio || "")}, es responsable del tratamiento de tus datos personales.</p>
     <h3>Qué datos usamos</h3>
-    <p>De la persona adulta: nombre, WhatsApp, parentesco y, si los das, zona de entrega y presupuesto. De la niña o niño: su nombre de pila, su edad y su lista de deseos. Su nombre solo va en el mensaje de WhatsApp que tú envías; no lo guardamos en nuestros registros. No pedimos apellidos, dirección, escuela ni fotos, y no tratamos datos personales sensibles. El mensaje a Santa no se envía ni se guarda: solo queda en la carta que descargas.</p>
+    <p>De la persona adulta: nombre, WhatsApp, parentesco y, si los das, punto de entrega y presupuesto. De la niña o niño: su nombre de pila, su edad y su lista de deseos. Su nombre solo va en el mensaje de WhatsApp que tú envías; no lo guardamos en nuestros registros. No pedimos apellidos, dirección, escuela ni fotos, y no tratamos datos personales sensibles. El mensaje a Santa no se envía ni se guarda: solo queda en la carta que descargas.</p>
     <h3>Para qué los usamos</h3>
     <p><strong>Con tu consentimiento (primera casilla):</strong> mandarte por WhatsApp la carta y la lista de deseos con opciones y precios, y ayudarte con tu pedido.</p>
     <p><strong>Solo si marcas la segunda casilla:</strong> enviarte promociones. Es opcional y no afecta tu pedido.</p>    <h3>Cómo limitar su uso o borrarlos</h3>
@@ -478,7 +478,7 @@
     if (E.algoMas) lineas.push(`Y también: ${E.algoMas}`);
     lineas.push("");
     if (a.nombre && a.parentesco) lineas.push(`Soy su ${PARENTESCO[a.parentesco]}, ${a.nombre}.`);
-    const extra = [a.zona && `Zona: ${a.zona}`, a.presupuesto && `Presupuesto: ${a.presupuesto}`].filter(Boolean);
+    const extra = [a.zona && `Entrega en: ${a.zona}`, a.presupuesto && `Presupuesto: ${a.presupuesto}`].filter(Boolean);
     if (extra.length) lineas.push(`${extra.join(". ")}.`);
     lineas.push("¿Me mandan la lista con opciones y precios?");
     return lineas.join("\n");

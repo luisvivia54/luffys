@@ -76,3 +76,13 @@ window.LW_CATALOGO_RESPALDO = [
   ["squishy-crunchy", "FALSE", "TRUE", "Squishy crunchy", "squishies", "149", "6", "", "Squishy que truena al apretarlo.", "", "intercambio, amigos", "", "FALSE", "TRUE", "FALSE", "Squishy crunchy", "FALSE", ""],
   ["kit-peelers-crunchy", "FALSE", "FALSE", "Peelers + squishy crunchy", "kits", "189", "6", "", "Un paquete de Peelers (las gomitas que se pelan) y un squishy crunchy.", "2 piezas", "intercambio, amigos", "", "FALSE", "TRUE", "FALSE", "Peelers + crunchy", "TRUE", "peeler, squishy-crunchy"],
 ];
+
+// Copia de la pestaña "Carrusel" (4 de diciembre de 2026). Se usa si la hoja no responde.
+// Columnas: publicar · foto (enlace de Drive) · titulo · texto · producto (id) · boton
+window.LW_CARRUSEL_RESPALDO = [
+  ["publicar", "foto", "titulo", "texto", "producto", "boton"],
+  ["TRUE", "", "Calendario de 12 días", "Doce sorpresas para abrir del 13 al 24 de diciembre.", "cal-12", "Lo quiero"],
+  ["TRUE", "", "Taza con Summer Fridays", "Taza, bálsamo Summer Fridays, pinza y esponja. Ya viene armada.", "kit-taza-glow", "Lo quiero"],
+  ["TRUE", "", "Calendario de squishies", "Butter, banana, pan, paleta y dos NeeDoh para apachurrar seis días.", "cal-squishies", "Lo quiero"],
+  ["TRUE", "", "Calendario de 6 días", "Belleza y squishies para la cuenta final.", "cal-6", "Lo quiero"],
+];

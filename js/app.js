@@ -227,8 +227,8 @@
     busco: SALUDO + " Busco un regalo que no encontré en el catálogo: ",
     envoltura: SALUDO + " Quiero mi pedido con envoltura de regalo.",
     comprobante: SALUDO + " Ya hice mi transferencia. Aquí va mi comprobante para apartar mi pedido.",
-    zona: SALUDO + " ¿Hacen entregas en mi zona? Estoy en: ",
-    resena: SALUDO + " Ya me llegó mi regalito y les mando una foto:",
+    entrega: SALUDO + " Quiero acordar mi entrega. Me queda mejor en (Tec CCM, Del Valle, Mitikah o Perisur): ",
+    foto: SALUDO + " Vi esta foto en su página y me interesa: ",
   };
 
   /* ---------- 3. Componentes ---------- */
@@ -319,14 +319,19 @@
     pila.dataset.n = lista.length;
     pila.innerHTML = lista.map(function (p, i) {
       return (
-        '<a class="regalo" href="#producto-' + esc(p.id) + '" data-abrir="' + esc(p.id) + '" aria-label="' + esc(p.nombre + ", " + precio(p.precio)) + '">' +
+        '<a class="regalo" style="--i:' + i + '" href="#producto-' + esc(p.id) + '" data-abrir="' + esc(p.id) + '" aria-label="' + esc(p.nombre + ", " + precio(p.precio)) + '">' +
           imgHTML(p.imagenes[0], "", i < 3 ? 'loading="eager"' + (i === 1 ? ' fetchpriority="high"' : "") : 'loading="lazy"') +
+          (reduceMov ? "" : '<span class="envuelto solo-deco" aria-hidden="true"><span class="papel papel--izq"></span><span class="papel papel--der"></span></span>') +
           '<svg class="regalo-moño solo-deco" aria-hidden="true"><use href="#i-moño"/></svg>' +
           '<span class="regalo-tag" aria-hidden="true"><span>' + esc(p.nombreCorto || p.nombre.split(" ").slice(0, 2).join(" ")) + "</span>" + precio(p.precio) + "</span>" +
         "</a>"
       );
     }).join("");
-    if (!reduceMov) pila.classList.add("entra");
+    if (!reduceMov) {
+      pila.classList.add("entra");
+      // Ya abiertos, el papel se quita para que no estorbe al tocar
+      setTimeout(function () { $$(".envuelto", pila).forEach(function (e) { e.remove(); }); }, 3600);
+    }
   }
 
   function renderCategorias() {
@@ -381,8 +386,8 @@
     var g = CFG.pagos.clabe.replace(/\D/g, "");
     $("#pago-banco").textContent = CFG.pagos.banco;
     $("#pago-titular").textContent = CFG.pagos.titular;
-    // CLABE agrupada para leerla fácil: 3-3-11-1
-    $("#pago-clabe").textContent = g.length === 18 ? [g.slice(0, 3), g.slice(3, 6), g.slice(6, 17), g.slice(17)].join(" ") : CFG.pagos.clabe;
+    // CLABE en grupos de 4 para dictarla y revisarla fácil
+    $("#pago-clabe").textContent = g.length === 18 ? g.replace(/(\d{4})(?=\d)/g, "$1 ") : CFG.pagos.clabe;
   }
 
   function renderEntregas() {
@@ -390,33 +395,104 @@
     $("#puntos").innerHTML = E.puntos.map(function (p) {
       return '<li><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><strong>' + esc(p.lugar) + "</strong><span>" + esc(p.detalle) + "</span></li>";
     }).join("");
-    $("#zonas").innerHTML = E.zonas.map(function (z) { return "<tr><td>" + esc(z.zona) + "</td><td>" + esc(z.costo) + "</td></tr>"; }).join("");
-    $("#entregas-horario").textContent = E.horario;
-    $("#entregas-tiempo").textContent = E.tiempo + ".";
+    $("#entregas-costo").textContent = (E.costo || "gratis").toLowerCase();
+    $("#entregas-horario").textContent = E.horario + ".";
   }
 
   function renderConfianza() {
-    var cont = $("#resenas");
-    var ig = "https://instagram.com/" + encodeURIComponent(CFG.contacto.instagram);
-    if (CFG.resenas && CFG.resenas.length) {
-      cont.className = "resenas";
-      cont.innerHTML = CFG.resenas.map(function (r) {
-        return '<figure class="resena">' + (r.foto ? imgHTML(r.foto, "Foto de " + r.nombre + (r.producto ? " con " + r.producto : "")) : "") +
-          "<blockquote><p>" + esc(r.texto) + "</p></blockquote><figcaption>" + esc(r.nombre) + (r.producto ? ", " + esc(r.producto) : "") + "</figcaption></figure>";
-      }).join("");
-    } else {
-      // Plantilla vacía: no inventamos testimonios
-      cont.innerHTML =
-        '<div class="resenas-vacio">' +
-          "<div><p>Todavía estamos juntando las primeras fotos. Si ya te llegó tu regalito, mándanos una foto y, con tu permiso, la publicamos aquí.</p>" +
-          '<div class="resenas-ctas"><a class="btn" data-wa="resena" href="#" target="_blank" rel="noopener">Mandar mi foto</a>' +
-          '<a class="btn btn--linea" href="' + esc(ig) + '" target="_blank" rel="noopener">Etiquétanos en Instagram</a></div></div>' +
-          '<div class="marcos" aria-hidden="true">' +
-            [1, 2, 3].map(function () { return '<div class="marco"><div><svg aria-hidden="true"><use href="#i-camara"/></svg>Tu foto aquí</div></div>'; }).join("") +
-          "</div>" +
-        "</div>";
-    }
     $("#politica").innerHTML = CFG.politicaCambios.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("");
+  }
+
+  /* ---------- Carrusel de fotos (pestaña "Carrusel" de la hoja) ----------
+     Columnas: publicar · foto · titulo · texto · producto · boton
+     foto = enlace de Drive (o vacío para usar la foto del producto).
+     producto = id de "Catálogo web": el botón abre su ficha. */
+  var cargaFotos = (function () {
+    var url = CFG.catalogo && CFG.catalogo.carruselCsvUrl;
+    if (!url || !window.fetch) return Promise.resolve(null);
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var t = setTimeout(function () { if (ctrl) ctrl.abort(); }, 5000);
+    return fetch(url, { cache: "no-store", signal: ctrl ? ctrl.signal : undefined })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
+      .then(function (txt) { clearTimeout(t); var f = parseCSV(txt); return filasAFotos(f).length ? f : null; })
+      .catch(function (err) { clearTimeout(t); console.warn("[Luffy's Workshop] No se pudo leer el carrusel, uso la copia de respaldo.", err); return null; });
+  })();
+
+  function filasAFotos(filas) {
+    var i = filas.findIndex(function (f) { return clave(f[0]) === "publicar"; });
+    if (i < 0) return [];
+    var cab = filas[i].map(clave);
+    return filas.slice(i + 1).map(function (f) {
+      var r = {};
+      cab.forEach(function (k, n) { r[k] = (f[n] || "").trim(); });
+      return r;
+    }).filter(function (r) { return esSi(r.publicar) && (r.foto || r.producto) && (r.titulo || r.foto); });
+  }
+
+  function renderFotos(filas) {
+    var cont = $("#fotos");
+    var fotos = filasAFotos(filas || window.LW_CARRUSEL_RESPALDO || []).map(function (r) {
+      var p = r.producto ? porId.get(r.producto) : null;
+      var foto = r.foto ? fotoUrl(r.foto.split(",")[0].trim()) : p ? p.imagenes[0] : "";
+      return { foto: foto || "img/envoltura.svg", titulo: r.titulo || (p ? p.nombre : ""), texto: r.texto, boton: r.boton, p: p && p.publicar && p.precio > 0 ? p : null };
+    });
+    var seccion = $("#confianza");
+    if (!fotos.length) { cont.hidden = true; $("#fotos-puntos").hidden = true; $$(".carrusel-ctrl", seccion).forEach(function (c) { c.hidden = true; }); return; }
+    cont.innerHTML = fotos.map(function (f, i) {
+      var accion = f.p
+        ? '<a class="btn btn--chico" href="#producto-' + esc(f.p.id) + '" data-abrir="' + esc(f.p.id) + '">' + esc(f.boton || "Verlo") + " · " + precio(f.p.precio) + "</a>"
+        : f.boton ? '<a class="btn btn--chico" href="' + esc(waLink(MENSAJES.foto + f.titulo)) + '" target="_blank" rel="noopener">' + esc(f.boton) + "</a>" : "";
+      return '<figure class="foto" role="group" aria-roledescription="foto" aria-label="' + (i + 1) + " de " + fotos.length + '">' +
+        '<div class="media">' + imgHTML(f.foto, f.titulo, i < 2 ? 'loading="eager"' : 'loading="lazy"') + "</div>" +
+        '<figcaption>' + (f.titulo ? "<h3>" + esc(f.titulo) + "</h3>" : "") + (f.texto ? "<p>" + esc(f.texto) + "</p>" : "") + accion + "</figcaption></figure>";
+    }).join("");
+    marcarImagenes(cont);
+    $("#fotos-puntos").innerHTML = fotos.length > 1 ? fotos.map(function (f, i) {
+      return '<button type="button" class="punto" data-foto-ir="' + i + '" aria-label="Ver foto ' + (i + 1) + '" aria-current="' + (i === 0) + '"></button>';
+    }).join("") : "";
+  }
+
+  function prepararFotos() {
+    var c = $("#fotos");
+    var irA = function (i) {
+      var el = c.children[i];
+      if (el) c.scrollTo({ left: el.offsetLeft - c.offsetLeft - parseFloat(getComputedStyle(c).scrollPaddingLeft || 0), behavior: reduceMov ? "auto" : "smooth" });
+    };
+    var actual = function () {
+      var mejor = 0, dist = Infinity;
+      Array.prototype.forEach.call(c.children, function (el, i) {
+        var d = Math.abs(el.getBoundingClientRect().left - c.getBoundingClientRect().left - parseFloat(getComputedStyle(c).scrollPaddingLeft || 0));
+        if (d < dist) { dist = d; mejor = i; }
+      });
+      return mejor;
+    };
+    $$("[data-fotos]").forEach(function (b) { b.addEventListener("click", function () { irA(Math.max(0, Math.min(c.children.length - 1, actual() + +b.dataset.fotos))); }); });
+    $("#fotos-puntos").addEventListener("click", function (e) { var b = e.target.closest("[data-foto-ir]"); if (b) irA(+b.dataset.fotoIr); });
+    c.addEventListener("keydown", function (e) {
+      if (e.target !== c) return;
+      if (e.key === "ArrowRight") { e.preventDefault(); irA(Math.min(c.children.length - 1, actual() + 1)); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); irA(Math.max(0, actual() - 1)); }
+    });
+    var marca = function () {
+      var i = actual();
+      $$("#fotos-puntos .punto").forEach(function (b, n) { b.setAttribute("aria-current", String(n === i)); });
+    };
+    var pend = null;
+    c.addEventListener("scroll", function () { if (!pend) pend = requestAnimationFrame(function () { pend = null; marca(); }); }, { passive: true });
+  }
+
+  /* El botón flotante de WhatsApp se esconde mientras los botones del inicio están a la vista
+     (para que no tape "Ver regalos") y cuando el pie de página ya tiene el suyo. */
+  function prepararFlotante() {
+    var fab = $(".wa-flotante");
+    var vigilar = [$(".hero-ctas"), $(".pie")].filter(Boolean);
+    if (!fab || !window.IntersectionObserver) return;
+    var visibles = new Set();
+    var io = new IntersectionObserver(function (ents) {
+      ents.forEach(function (en) { if (en.isIntersecting) visibles.add(en.target); else visibles.delete(en.target); });
+      fab.classList.toggle("oculto", visibles.size > 0);
+    }, { threshold: 0.01 });
+    vigilar.forEach(function (el) { io.observe(el); });
   }
 
   function renderContacto() {
@@ -426,8 +502,11 @@
     var aTel = $("#pie-tel");
     aTel.href = "tel:+52" + tel;
     aTel.textContent = telTxt; // el número también visible como texto
-    var ig = $("#pie-ig"); ig.href = "https://instagram.com/" + encodeURIComponent(C.instagram); ig.textContent = "Instagram @" + C.instagram;
-    var tt = $("#pie-tt"); tt.href = "https://www.tiktok.com/@" + encodeURIComponent(C.tiktok); tt.textContent = "TikTok @" + C.tiktok;
+    // Redes: si están vacías en config.js, no se muestran
+    var ig = $("#pie-ig"); ig.href = "https://instagram.com/" + encodeURIComponent(C.instagram || ""); ig.textContent = "Instagram @" + C.instagram;
+    var tt = $("#pie-tt"); tt.href = "https://www.tiktok.com/@" + encodeURIComponent(C.tiktok || ""); tt.textContent = "TikTok @" + C.tiktok;
+    $("#pie-ig-li").hidden = !C.instagram;
+    $("#pie-tt-li").hidden = !C.tiktok;
     $("#pie-horario").textContent = C.horario;
     $("#pie-zona").textContent = C.zonaEntrega;
     $("#anio").textContent = new Date().getFullYear();
@@ -876,12 +955,16 @@
     llenarDatos, renderPila, renderCategorias, renderGuia, renderCarrusel, renderKits,
     prepararFiltros, renderCatalogo, sincronizar, renderPagos, renderEntregas, renderConfianza,
     renderContacto, function () { enlazarWhatsApp(document); }, prepararFicha, prepararCopiar,
-    prepararMenu, prepararSquish, prepararCarrusel, prepararNieve, prepararCuenta,
+    prepararMenu, prepararSquish, prepararCarrusel, prepararNieve, prepararCuenta, prepararFlotante,
   ];
   cargarCatalogo().then(function () {
     pasos.forEach(function (fn) {
       // Si una sección falla, las demás siguen funcionando
       try { fn(); } catch (e) { console.error("[Luffy's Workshop]", fn.name || "paso", e); }
+    });
+    // El carrusel de fotos llega de su propia pestaña; no detiene al resto de la página
+    cargaFotos.then(function (filas) {
+      try { renderFotos(filas); prepararFotos(); } catch (e) { console.error("[Luffy's Workshop] carrusel de fotos", e); }
     });
     // Avisa a los módulos de temporada (Carta a Santa) que el catálogo ya está listo
     window.LW_LISTO = true;

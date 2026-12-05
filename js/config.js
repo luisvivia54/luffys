@@ -19,21 +19,24 @@ window.LW_CONFIG = {
   // Vacío = se usa la copia de js/productos.js.
   catalogo: {
     csvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQiX4SxJCxpIRuuYYIQDuiS8AckSppUAXUEXku0e_ilQHeg-N2024WSPqE2VtyyFIcqNsrOHJqxUKeA/pub?gid=7001&single=true&output=csv",
+    // Carrusel de fotos (pestaña "Carrusel"). Para que funcione, en Publicar en la Web
+    // marca también la pestaña "Carrusel". Si no se puede leer, se usa la copia de productos.js.
+    carruselCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQiX4SxJCxpIRuuYYIQDuiS8AckSppUAXUEXku0e_ilQHeg-N2024WSPqE2VtyyFIcqNsrOHJqxUKeA/pub?gid=7005&single=true&output=csv",
   },
 
   contacto: {
-    telefono: "5500000000", // EJEMPLO: 10 dígitos, sin espacios
-    whatsapp: "525500000000", // EJEMPLO: 52 + 10 dígitos, sin "+" ni espacios
-    instagram: "luffysworkshop", // EJEMPLO: usuario sin @
-    tiktok: "luffysworkshop", // EJEMPLO: usuario sin @
-    horario: "Lunes a sábado, de 10:00 a 19:00", // EJEMPLO
-    zonaEntrega: "Toda la CDMX y parte del Edomex", // EJEMPLO
+    telefono: "5591094257", // 10 dígitos, sin espacios
+    whatsapp: "525591094257", // 52 + 10 dígitos, sin "+" ni espacios
+    instagram: "", // usuario sin @ (vacío = no se muestra)
+    tiktok: "", // usuario sin @ (vacío = no se muestra)
+    horario: "Te respondemos por WhatsApp",
+    zonaEntrega: "Tec CCM, Del Valle, Mitikah y Perisur",
   },
 
   pagos: {
-    banco: "Banco de ejemplo", // EJEMPLO
-    titular: "Nombre Apellido Apellido", // EJEMPLO
-    clabe: "000000000000000000", // EJEMPLO: 18 dígitos
+    banco: "Nu México (Nu Bank)",
+    titular: "LIZBETH GONZALEZ MENDOZA",
+    clabe: "638180000029221466", // 18 dígitos
   },
 
   temporada: {
@@ -62,20 +65,16 @@ window.LW_CONFIG = {
   },
 
   entregas: {
+    // Solo entregamos en estos puntos (no hay envío a domicilio)
     puntos: [
-      // EJEMPLO: tus puntos de entrega reales
-      { lugar: "Metro Hidalgo", detalle: "Salida Av. Hidalgo, frente a la Alameda" },
-      { lugar: "Metro Coyoacán", detalle: "Salida poniente, junto a la taquilla" },
-      { lugar: "Metro Polanco", detalle: "Salida Horacio" },
+      { lugar: "Tec de Monterrey, Campus Ciudad de México", detalle: "Tlalpan" },
+      { lugar: "Zona Del Valle", detalle: "Por NC School" },
+      { lugar: "Mitikah", detalle: "Centro comercial, Coyoacán" },
+      { lugar: "Perisur", detalle: "Centro comercial, Coyoacán" },
     ],
-    zonas: [
-      // EJEMPLO: zonas y costos de envío
-      { zona: "En punto de entrega", costo: "Gratis" },
-      { zona: "Envío dentro de CDMX", costo: "$90 a $140" },
-      { zona: "Área metropolitana (Edomex)", costo: "Se cotiza" },
-    ],
-    horario: "Entregas de lunes a sábado, de 11:00 a 18:00", // EJEMPLO
-    tiempo: "Entregamos de 1 a 3 días después de tu pago", // EJEMPLO
+    costo: "Gratis",
+    horario: "El día y la hora los acordamos contigo por WhatsApp",
+    tiempo: "Te entregamos en cuanto acordemos día y hora, después de tu pago"
   },
 
   // Datos para el aviso de privacidad (LFPDPPP 2025, arts. 15 y 16)
@@ -95,19 +94,12 @@ window.LW_CONFIG = {
     minDeseos: 3,
     maxDeseos: 5,
     edades: [3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-    zonas: [
-      "Álvaro Obregón", "Azcapotzalco", "Benito Juárez", "Coyoacán", "Cuajimalpa", "Cuauhtémoc",
-      "Gustavo A. Madero", "Iztacalco", "Iztapalapa", "Magdalena Contreras", "Miguel Hidalgo",
-      "Milpa Alta", "Tláhuac", "Tlalpan", "Venustiano Carranza", "Xochimilco", "Estado de México", "Otra",
-    ],
+    // Punto de entrega que prefiere el adulto (los mismos de "entregas")
+    zonas: ["Tec CCM", "Zona Del Valle (NC School)", "Mitikah", "Perisur"],
     presupuestos: ["Menos de $300", "De $300 a $600", "De $600 a $1,000", "Más de $1,000"],
     // Cuándo borras las cartas (aparece en el aviso de privacidad)
     conservacion: "Borramos las cartas al terminar la temporada, a más tardar el 31 de enero de 2027.", // EJEMPLO
   },
-
-  // Reseñas REALES de clientes. Mientras esté vacío se muestra la plantilla.
-  // Formato: { nombre: "Ana G.", texto: "...", foto: "img/clientes/ana.webp", producto: "Termo Nieve" }
-  resenas: [],
 
   politicaCambios: [
     // EJEMPLO: ajusta los días y condiciones a tu política real

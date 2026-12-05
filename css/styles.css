@@ -218,10 +218,35 @@ main, .pie { position: relative; z-index: 1; }
 
 /* Momento de carga: los regalos caen a la mesa (una sola vez) */
 .pila.entra .regalo { animation: cae .8s cubic-bezier(.3, 1.4, .5, 1) backwards; }
-.pila.entra .regalo:nth-child(2) { animation-delay: .12s; }
-.pila.entra .regalo:nth-child(3) { animation-delay: .24s; }
-.pila.entra .regalo:nth-child(4) { animation-delay: .36s; }
 @keyframes cae { from { opacity: 0; translate: 0 -40px; } to { opacity: 1; translate: 0 0; } }
+
+/* Momento del hero: cada regalo cae envuelto en papel kraft, se jala el moño
+   y el papel se abre hacia los lados para mostrar el producto y su precio. */
+.regalo-moño { z-index: 3; }
+.regalo-tag { z-index: 3; }
+.envuelto { position: absolute; inset: 0; z-index: 2; border-radius: inherit; overflow: hidden; pointer-events: none; }
+.papel {
+  position: absolute; top: 0; bottom: 0; width: 51%;
+  background:
+    linear-gradient(to bottom, transparent calc(50% - 6px), var(--rojo) calc(50% - 6px), var(--rojo) calc(50% + 6px), transparent calc(50% + 6px)),
+    radial-gradient(circle at 30% 30%, rgba(255,255,255,.5) 0 1.5px, transparent 2px) 0 0 / 18px 18px,
+    repeating-linear-gradient(135deg, #CFAD80 0 9px, #C7A273 9px 18px);
+  box-shadow: inset 0 0 0 1px rgba(120, 84, 40, .15);
+}
+.papel--izq { left: 0; background-color: #CFAD80; border-radius: inherit; }
+.papel--der { right: 0; }
+.papel--izq::after, .papel--der::after { content: ""; position: absolute; top: 0; bottom: 0; width: 6px; background: var(--rojo); }
+.papel--izq::after { right: 0; }
+.papel--der::after { left: 0; }
+.pila.entra .papel { animation: abre .75s cubic-bezier(.55, 0, .3, 1) forwards; animation-delay: calc(1.05s + var(--i, 0) * .22s); }
+.pila.entra .papel--der { animation-name: abre-der; }
+@keyframes abre { 0% { translate: 0 0; rotate: 0deg; opacity: 1; } 25% { translate: 4% -2%; rotate: 2deg; } 100% { translate: -115% 10%; rotate: -16deg; opacity: 0; } }
+@keyframes abre-der { 0% { translate: 0 0; rotate: 0deg; opacity: 1; } 25% { translate: -4% -2%; rotate: -2deg; } 100% { translate: 115% 10%; rotate: 16deg; opacity: 0; } }
+.pila.entra .regalo-moño { animation: jala .6s cubic-bezier(.3, 1.6, .5, 1) backwards; animation-delay: calc(.8s + var(--i, 0) * .22s); }
+@keyframes jala { 0% { scale: 1; } 40% { scale: 1.35 .8; } 70% { scale: .9 1.15; } 100% { scale: 1; } }
+.pila.entra .regalo-tag { animation: cuelga .9s cubic-bezier(.3, 1.5, .5, 1) backwards; animation-delay: calc(1.55s + var(--i, 0) * .22s); transform-origin: 85% 0; }
+@keyframes cuelga { from { opacity: 0; rotate: -28deg; scale: .7; } to { opacity: 1; rotate: 0deg; scale: 1; } }
+.pila.entra .regalo { animation-delay: calc(var(--i, 0) * .15s); }
 
 /* ---------- 7. Secciones ---------- */
 .seccion { padding-block: clamp(56px, 8vw, 104px); }
@@ -420,6 +445,8 @@ html[data-decoracion="off"] .badge { clip-path: none; border-radius: 0 8px 8px 0
 .dato dt { font-size: .875rem; color: var(--oro-claro); grid-column: 1; }
 .dato dd { font-weight: 700; font-size: 1.125rem; grid-column: 1; overflow-wrap: anywhere; }
 .dato .clabe { font-variant-numeric: tabular-nums; letter-spacing: .06em; }
+.dato--ancho dd { grid-column: 1 / -1; white-space: nowrap; font-size: clamp(1rem, 4.6vw, 1.25rem); }
+.dato--ancho .copiar { grid-row: 1; grid-column: 2; }
 .copiar {
   grid-column: 2; grid-row: 1 / span 2; min-height: 44px; min-width: 96px; padding: 0 14px;
   border-radius: var(--r-pastilla); border: 0; background: var(--marfil); color: var(--pino); font-weight: 800; font-size: .9375rem;
@@ -490,6 +517,30 @@ html[data-decoracion="off"] .badge { clip-path: none; border-radius: 0 8px 8px 0
 .pie-lista a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .pie-legal { margin-top: 36px; padding-top: 18px; border-top: 1px solid rgba(233, 211, 160, .25); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; font-size: .875rem; color: #D6E2DA; }
 
+/* ---------- 20b. Carrusel de fotos (pestaña "Carrusel" de la hoja) ---------- */
+.fotos {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 84%; gap: 12px;
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: max(5vw, 16px);
+  padding: 4px max(5vw, 16px) 6px; scrollbar-width: none; overscroll-behavior-x: contain;
+  max-width: var(--ancho); margin-inline: auto;
+}
+.fotos::-webkit-scrollbar { display: none; }
+.fotos:focus-visible { outline-offset: -3px; }
+.foto { scroll-snap-align: start; margin: 0; display: flex; flex-direction: column; background: var(--papel); border: 1.5px solid var(--linea); border-radius: var(--r-caja); overflow: hidden; }
+.foto .media { aspect-ratio: 4 / 5; }
+.foto .media img { width: 100%; height: 100%; object-fit: cover; }
+.foto figcaption { display: grid; gap: 6px; padding: 14px 16px 18px; }
+.foto h3 { font-size: 1.125rem; line-height: 1.25; }
+.foto p { color: var(--tinta-suave); font-size: .9375rem; }
+.foto .btn { justify-self: start; margin-top: 6px; }
+.fotos-puntos { display: flex; justify-content: center; gap: 4px; padding: 6px 0 26px; }
+.punto { position: relative; width: 28px; height: 28px; border: 0; padding: 0; background: none; cursor: pointer; }
+.punto::before { content: ""; position: absolute; inset: 9px; border-radius: 6px; background: var(--linea); transition: inset .3s, background-color .3s; }
+.punto[aria-current="true"]::before { inset: 9px 2px; background: var(--rojo); }
+.punto:focus-visible { outline: 3px solid var(--pino); outline-offset: -2px; border-radius: 8px; }
+.entrega-costo strong { color: var(--ok); }
+.nota-suave { color: var(--tinta-suave); font-size: .9375rem; }
+
 /* ---------- 21. WhatsApp flotante ---------- */
 .wa-flotante {
   position: fixed; right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); z-index: 30;
@@ -502,6 +553,8 @@ html[data-decoracion="off"] .badge { clip-path: none; border-radius: 0 8px 8px 0
 .wa-flotante:hover { background: var(--cta-hover); }
 .wa-flotante:active { transform: scale(1.08, .88); }
 .wa-flotante .ico { width: 26px; height: 26px; }
+.wa-flotante { transition: transform .45s cubic-bezier(.3, 1.8, .5, 1), opacity .25s, visibility .25s, background-color .2s; }
+.wa-flotante.oculto { opacity: 0; visibility: hidden; transform: translateY(24px) scale(.9); pointer-events: none; }
 
 /* ---------- 22. Ficha de producto (dialog) ---------- */
 .ficha { border: 0; padding: 0; background: transparent; color: var(--tinta); width: 100%; max-width: 100%; max-height: 100dvh; margin: auto 0 0; }
@@ -539,6 +592,11 @@ html[data-decoracion="off"] .badge { clip-path: none; border-radius: 0 8px 8px 0
 .envolver { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 14px; border-radius: 14px; background: var(--crema); cursor: pointer; font-weight: 600; }
 .envolver input { width: 22px; height: 22px; accent-color: var(--pino); flex: none; }
 .ficha .enlace { align-self: center; }
+/* En celular la foto no se come la pantalla y "Lo quiero" siempre queda a la mano */
+@media (max-width: 759px) {
+  .ficha-galeria .media { aspect-ratio: 5 / 4; }
+  #ficha-cta { position: sticky; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 2; box-shadow: 0 10px 24px -10px rgba(142, 15, 35, .6), 0 0 0 6px var(--marfil); }
+}
 body.sin-scroll { overflow: hidden; }
 
 /* ---------- 23. Responsivo ---------- */
@@ -572,10 +630,13 @@ body.sin-scroll { overflow: hidden; }
   .kits { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .envoltura { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .pagos { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; }
-  .entregas { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .entregas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fotos { grid-auto-columns: calc((min(100vw, var(--ancho)) - 2 * max(5vw, 16px) - 16px) / 2); gap: 16px; }
 }
 
 @media (min-width: 960px) {
+  .fotos { grid-auto-columns: calc((min(100vw, var(--ancho)) - 2 * max(5vw, 16px) - 2 * 16px) / 3); }
+  .fotos-puntos { display: none; }
   :root { --cabecera: 76px; }
 
   .hero { padding: 48px 0 40px; }
@@ -622,6 +683,7 @@ body.sin-scroll { overflow: hidden; }
 /* ---------- 24. Movimiento reducido ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .envuelto { display: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .media img { opacity: 1; }
 }
