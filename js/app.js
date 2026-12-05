@@ -168,8 +168,12 @@
   var admiteEnvoltura = function (p) { return CFG.envoltura.disponible && !p.esKit && p.envoltura !== false; };
 
   /** Kits: suma de los productos incluidos y ahorro. */
+  // Solo se compara contra "por separado" si TODAS las piezas se venden sueltas en la página
+  // (publicadas y con precio). Así el "Ahorras" siempre es un precio real.
   function precioSeparado(p) {
-    return (p.incluye || []).reduce(function (s, id) { var x = porId.get(id); return s + (x ? x.precio : 0); }, 0);
+    var piezas = (p.incluye || []).map(function (id) { return porId.get(id); });
+    if (!piezas.length || piezas.some(function (x) { return !x || !x.publicar || !(x.precio > 0); })) return 0;
+    return piezas.reduce(function (s, x) { return s + x.precio; }, 0);
   }
   var ahorro = function (p) { return Math.max(0, precioSeparado(p) - p.precio); };
 
@@ -191,7 +195,7 @@
   function waLink(texto) { return "https://wa.me/" + CFG.contacto.whatsapp + "?text=" + encodeURIComponent(texto); }
   function msgProducto(p, variante, envolver) {
     var m = SALUDO + " Me interesa " + p.nombre + (variante ? " (" + variante + ")" : "") + " de " + precio(p.precio) + ". ¿Sigue disponible?";
-    if (envolver) m += " Lo quiero con envoltura de regalo (+" + precio(CFG.envoltura.costo) + ").";
+    if (envolver) m += CFG.envoltura.costo > 0 ? " Lo quiero con envoltura de regalo (+" + precio(CFG.envoltura.costo) + ")." : " Lo quiero envuelto para regalo.";
     return m;
   }
   function msgAvisame(p) { return SALUDO + " Me interesa " + p.nombre + ", pero aparece agotado. ¿Me avisan si vuelve?"; }
@@ -550,7 +554,7 @@
 
     var datos = [["Categoría", nombreCategoria(p.categoria)]];
     if (p.medidas) datos.push(["Medidas", p.medidas]);
-    if (p.incluye) datos.push(["Incluye", p.incluye.map(function (id) { return (porId.get(id) || {}).nombre; }).filter(Boolean).join(", ")]);
+    if (p.incluye && p.incluye.length) datos.push(["Incluye", p.incluye.map(function (id) { return (porId.get(id) || {}).nombre; }).filter(Boolean).join(", ")]);
     if (varianteUnica(p)) datos.push(["Versión", varianteUnica(p)]);
     if ((p.paraQuien || []).length) datos.push(["Ideal", p.paraQuien.map(function (k) { return (PARA[k] || k).toLowerCase(); }).join(", ")]);
     $("#ficha-datos").innerHTML = datos.map(function (d) { return "<div><dt>" + esc(d[0]) + "</dt><dd>" + esc(d[1]) + "</dd></div>"; }).join("");
@@ -822,8 +826,9 @@
       fechaLimiteCorta: valido ? new Intl.DateTimeFormat("es-MX", { day: "numeric", month: "long", timeZone: zona }).format(limite) : "",
       fechaLimiteLarga: valido ? new Intl.DateTimeFormat("es-MX", { weekday: "long", day: "numeric", month: "long", timeZone: zona }).format(limite).replace(",", "") : "",
       entregaAntesDe: CFG.temporada.entregaAntesDe,
-      costoEnvoltura: precio(CFG.envoltura.costo),
-      costoEnvolturaMas: "+" + precio(CFG.envoltura.costo),
+      // Con costo 0 se muestra "gratis" en la sección, la ficha y las preguntas frecuentes
+      costoEnvoltura: CFG.envoltura.costo > 0 ? precio(CFG.envoltura.costo) : "gratis",
+      costoEnvolturaMas: CFG.envoltura.costo > 0 ? "+" + precio(CFG.envoltura.costo) : "gratis",
       mayoreoMinimo: CFG.mayoreo.minimoPiezas,
       entregasTiempo: CFG.entregas.tiempo,
     };

@@ -54,7 +54,7 @@ window.LW_CONFIG = {
 
   envoltura: {
     disponible: true,
-    costo: 35, // EJEMPLO: por regalo
+    costo: 0, // 0 = gratis. Si algún día cobras, pon aquí el precio por regalo
   },
 
   mayoreo: {
