@@ -54,7 +54,7 @@ Tu hoja *Luffys_Workshop_organizado* tiene tres pestañas nuevas. Las de costos 
   - *en carta*: márcalo para que aparezca en la Carta a Santa (ahí no se ven precios).
   - *imagenes*: el nombre del archivo de la foto, por ejemplo `img/productos/owala-rosa.webp`. Vacío = se usa la ilustración de la categoría.
   - El stock de Owalas y tazas sale de la columna **Stock** de Inventario.
-- **Cartas:** la llena el Apps Script, una fila por carta. No guarda el nombre del niño ni su mensaje.
+- **Cartas:** la llena el Apps Script, una fila por carta. No guarda el nombre del niño; sí su mensaje a Santa.
 - **Análisis:** se calcula solo. Muestra los deseos más pedidos, el deseo favorito por edad, lo que piden fuera del catálogo y el conteo por zona y por presupuesto. No usa nombres.
 
 **Conectar la página con la hoja (una vez):**
@@ -82,7 +82,7 @@ Se abre desde el banner del hero, el menú, el pie o el enlace directo `tu-domin
 
 **Privacidad por diseño**
 - De la niña o niño solo se piden nombre de pila y edad. No hay campos de apellidos, dirección, escuela ni fotos, y el campo de nombre no acepta números.
-- El mensaje a Santa y el "¿cómo te portaste?" no se envían ni se guardan: solo aparecen en la imagen que se descarga.
+- El mensaje a Santa se guarda en la pestaña Cartas (columna "Mensaje a Santa"), sin el nombre. El "¿cómo te portaste?" no se envía ni se guarda: solo aparece en la imagen que se descarga.
 - Nada se guarda en el navegador. Al cerrar después de enviar, la carta se borra del celular.
 - Los dos consentimientos son casillas separadas y sin premarcar. Sin la primera no se puede enviar; la de promociones es opcional.
 - El mensaje de WhatsApp no lleva precios, por si la niña o niño está viendo la pantalla. Los precios se mandan después en la respuesta al adulto.
@@ -94,7 +94,7 @@ Se abre desde el banner del hero, el menú, el pie o el enlace directo `tu-domin
 
 **Guardar las cartas en Google Sheets**
 
-`guardarCarta()` en `js/carta-santa.js` manda cada carta como JSON a `cartaSanta.endpoint`. Si lo dejas vacío, no se guarda nada y solo se abre WhatsApp. La pestaña **Cartas** de tu hoja ya tiene las columnas; solo falta el script. El nombre del niño no se guarda: solo viaja en el WhatsApp.
+`guardarCarta()` en `js/carta-santa.js` manda cada carta como JSON a `cartaSanta.endpoint`. Si lo dejas vacío, no se guarda nada y solo se abre WhatsApp. La pestaña **Cartas** de tu hoja ya tiene las columnas; solo falta el script. El nombre del niño no se guarda: solo viaja en el WhatsApp. El mensaje a Santa sí se guarda (sin nombre).
 
 1. Abre la hoja y entra a *Extensiones → Apps Script*.
 2. Borra lo que haya y pega el código de `apps-script/Cartas.gs`. Guarda.

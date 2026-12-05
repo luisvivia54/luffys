@@ -10,8 +10,9 @@
    Privacidad por diseño:
      - De la niña o niño solo se pide nombre de pila y edad. Nada de
        apellidos, dirección, escuela ni fotos.
-     - El mensaje a Santa y el "¿cómo te portaste?" NO se envían ni se
-       guardan: solo aparecen en la carta que se descarga en el celular.
+     - El mensaje a Santa se guarda en la hoja (pestaña Cartas) sin el nombre.
+       El "¿cómo te portaste?" no se envía ni se guarda: solo aparece en la
+       carta que se descarga en el celular.
      - Nada se guarda en el navegador (ni localStorage ni cookies).
      - Dos casillas de consentimiento separadas y sin premarcar.
 
@@ -240,7 +241,7 @@
           <span>Quiero recibir promociones de ${esc(NEGOCIO)} por WhatsApp. <small>(Opcional; puedes darte de baja cuando quieras)</small></span>
         </label>
         <button class="enlace cs-aviso-link" type="button" data-aviso>Aviso de privacidad simplificado</button>
-        <p class="cs-nota">Al tocar “Enviar por WhatsApp” se abre tu WhatsApp con el mensaje listo y tú decides si lo mandas. El mensaje a Santa no se envía: solo queda en la carta que descargas.</p>
+        <p class="cs-nota">Al tocar “Enviar por WhatsApp” se abre tu WhatsApp con el mensaje listo y tú decides si lo mandas. El mensaje a Santa no va en el WhatsApp; lo guardamos sin el nombre de la niña o niño.</p>
         <p class="cs-error" id="cs-error-6" aria-live="polite"></p>
       </section>
 
@@ -297,7 +298,7 @@
     <h3>Quién es responsable</h3>
     <p>${esc(P.responsable || NEGOCIO)}, con domicilio en ${esc(P.domicilio || "")}, es responsable del tratamiento de tus datos personales.</p>
     <h3>Qué datos usamos</h3>
-    <p>De la persona adulta: nombre, WhatsApp, parentesco y, si los das, punto de entrega y presupuesto. De la niña o niño: su nombre de pila, su edad y su lista de deseos. Su nombre solo va en el mensaje de WhatsApp que tú envías; no lo guardamos en nuestros registros. No pedimos apellidos, dirección, escuela ni fotos, y no tratamos datos personales sensibles. El mensaje a Santa no se envía ni se guarda: solo queda en la carta que descargas.</p>
+    <p>De la persona adulta: nombre, WhatsApp, parentesco y, si los das, punto de entrega y presupuesto. De la niña o niño: su nombre de pila, su edad, su lista de deseos y, si lo escribe, su mensaje a Santa. Su nombre solo va en el mensaje de WhatsApp que tú envías; no lo guardamos en nuestros registros. No pedimos apellidos, dirección, escuela ni fotos, y no tratamos datos personales sensibles. Guardamos el mensaje a Santa junto con la carta, sin su nombre, para conocer mejor qué les gusta a los peques.</p>
     <h3>Para qué los usamos</h3>
     <p><strong>Con tu consentimiento (primera casilla):</strong> mandarte por WhatsApp la carta y la lista de deseos con opciones y precios, y ayudarte con tu pedido.</p>
     <p><strong>Solo si marcas la segunda casilla:</strong> enviarte promociones. Es opcional y no afecta tu pedido.</p>    <h3>Cómo limitar su uso o borrarlos</h3>
@@ -499,6 +500,7 @@
       nino: { edad: E.edad },
       deseos: E.deseos.map((id) => ({ id, nombre: nombreDe(id) })),
       algoMas: E.algoMas,
+      mensaje: E.mensaje, // mensaje a Santa (se guarda sin el nombre)
       adulto: { nombre: a.nombre, whatsapp: `52${a.whatsapp}`, parentesco: PARENTESCO[a.parentesco], zona: a.zona, presupuesto: a.presupuesto },
       consentimientos: { cartaPorWhatsApp: E.okCarta, promociones: E.okPromos, aviso: "simplificado-2026-12" },
     };
