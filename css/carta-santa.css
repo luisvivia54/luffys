@@ -76,7 +76,10 @@
 }
 .cs-nombre input::placeholder { color: #B5AB9C; font-weight: 500; }
 .cs-nombre input:focus { outline: none; border-style: solid; border-color: var(--pino); box-shadow: 0 0 0 4px rgba(24, 64, 47, .15); }
-.edades { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; width: 100%; max-width: 420px; }
+.edades { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; width: 100%; max-width: 420px; }
+.edad { flex: 0 0 auto; width: 58px; }
+.edades .edad--ancha { width: auto; }
+.edades .edad--ancha span { aspect-ratio: auto; height: 58px; padding: 0 18px; border-radius: 999px; font-size: 1.125rem; white-space: nowrap; }
 .edad input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .edad span {
   display: grid; place-items: center; aspect-ratio: 1; min-height: 52px; border-radius: 50%;

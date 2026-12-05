@@ -92,10 +92,11 @@ window.LW_CONFIG = {
     activa: true, // false = desaparecen el banner, el enlace del menú y el wizard
     // Dónde se guarda cada carta. Pega aquí la URL de tu Google Apps Script
     // (ver README) o de tu API. Vacío = no se guarda nada, solo se abre WhatsApp.
-    endpoint: "",
+    endpoint: "https://script.google.com/macros/s/AKfycbzzSE_5t2e_4BMkOiTPzCkL-FkMjEJ6siEhwHzAJpFOJ0uJhyBA8TObvgS1CqVktE-m-A/exec",
     minDeseos: 3,
     maxDeseos: 5,
-    edades: [3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    // Edades que se pueden elegir. Los textos del principio y del final agrupan a los más chicos y a los más grandes.
+    edades: ["5 o menos", 6, 7, 8, 9, 10, 11, 12, 13, 14, "15 o más"],
     // Punto de entrega que prefiere el adulto (los mismos de "entregas")
     zonas: ["Tec CCM", "Zona Del Valle (NC School)", "Mitikah", "Perisur"],
     presupuestos: ["Menos de $300", "De $300 a $600", "De $600 a $1,000", "Más de $1,000"],

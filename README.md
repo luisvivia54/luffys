@@ -100,7 +100,7 @@ Se abre desde el banner del hero, el menú, el pie o el enlace directo `tu-domin
 2. Borra lo que haya y pega el código de `apps-script/Cartas.gs`. Guarda.
 3. Arriba elige la función `probar` y toca *Ejecutar*. Google pide permiso: *Revisar permisos → tu cuenta → Configuración avanzada → Ir a (proyecto) → Permitir*. Debe aparecer una fila "PRUEBA" en la pestaña Cartas (bórrala).
 4. *Implementar → Nueva implementación → ⚙ Aplicación web*. Ejecutar como: **yo**. Quién tiene acceso: **cualquier usuario**. *Implementar*.
-5. Copia la URL que termina en `/exec` y pégala en `config.js → cartaSanta.endpoint`.
+5. Copia la URL que termina en `/exec` y pégala en `config.js → cartaSanta.endpoint` (ya conectado).
 
 La URL es pública: el formulario tiene un campo trampa contra bots, pero no guardes en esa hoja nada más que lo necesario y bórrala al terminar la temporada.
 

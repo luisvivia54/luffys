@@ -121,8 +121,8 @@
 
   /* ---------- Plantilla del wizard ---------- */
   function plantilla() {
-    const edades = (CS.edades || [3, 4, 5, 6, 7, 8, 9, 10, 11, 12]).map((n) =>
-      `<label class="edad"><input type="radio" name="cs-edad" value="${n}"><span>${n}</span></label>`).join("");
+    const edades = (CS.edades || ["5 o menos", 6, 7, 8, 9, 10, 11, 12, 13, 14, "15 o más"]).map((n) =>
+      `<label class="edad${typeof n === "number" ? "" : " edad--ancha"}"><input type="radio" name="cs-edad" value="${esc(String(n))}"><span>${esc(String(n))}</span></label>`).join("");
     const deseos = OPCIONES.map((p) =>
       `<button class="deseo" type="button" data-id="${esc(p.id)}" aria-pressed="false">
         <img src="${esc(p.imagenes[0])}" alt="" width="800" height="800" loading="lazy" decoding="async" referrerpolicy="no-referrer">
@@ -353,6 +353,9 @@
 
   function error(n, msg) { const el = $(`#cs-error-${n}`); if (el) el.textContent = msg || ""; }
 
+  /** "8" → "8 años" · "5 o menos" → "5 años o menos" · "15 o más" → "15 años o más" */
+  const edadTexto = (v) => typeof v === "number" ? `${v} años` : String(v).replace(/^(\d+)\s*/, "$1 años ");
+
   /* ---------- Paso 0: nombre y edad ---------- */
   const inpNombre = $("#cs-nombre");
   inpNombre.addEventListener("input", () => {
@@ -362,7 +365,7 @@
     E.nombre = limpio.trim().replace(/^\p{L}/u, (c) => c.toUpperCase());
     error(0, "");
   });
-  $$('input[name="cs-edad"]', dlg).forEach((r) => r.addEventListener("change", () => { E.edad = Number(r.value); error(0, ""); }));
+  $$('input[name="cs-edad"]', dlg).forEach((r) => r.addEventListener("change", () => { E.edad = /^\d+$/.test(r.value) ? Number(r.value) : r.value; error(0, ""); }));
 
   function validar0() {
     if (!E.nombre) return "Escribe tu nombre para que Santa sepa de quién es la carta.";
@@ -463,7 +466,7 @@
 
   function pintarResumen() {
     $("#cs-resumen").innerHTML = `
-      <p><strong>Carta de ${esc(E.nombre)}</strong>, ${E.edad} años</p>
+      <p><strong>Carta de ${esc(E.nombre)}</strong>, ${esc(edadTexto(E.edad))}</p>
       <ol>${E.deseos.map((id) => `<li>${esc(nombreDe(id))}</li>`).join("")}</ol>
       ${E.algoMas ? `<p>Y también: ${esc(E.algoMas)}</p>` : ""}`;
   }
@@ -472,7 +475,7 @@
   function mensajeWhatsApp() {
     const a = E.adulto;
     const lineas = [
-      `¡Hola ${NEGOCIO}! 🎅 Les mando la carta a Santa de ${E.nombre} (${E.edad} años).`,
+      `¡Hola ${NEGOCIO}! 🎅 Les mando la carta a Santa de ${E.nombre} (${edadTexto(E.edad)}).`,
       "Sus deseos:",
       ...E.deseos.map((id, i) => `${i + 1}. ${nombreDe(id)}`),
     ];
@@ -652,7 +655,8 @@
     y += 82;
     x.fillStyle = TINTA;
     x.font = `500 40px ${FT}`;
-    for (const l of envolver(x, `Me llamo ${E.nombre} y tengo ${E.edad} años.`, 860, 2)) { x.fillText(l, X0, y); y += 52; }
+    const presentacion = typeof E.edad === "number" ? `Me llamo ${E.nombre} y tengo ${E.edad} años.` : `Me llamo ${E.nombre}.`;
+    for (const l of envolver(x, presentacion, 860, 2)) { x.fillText(l, X0, y); y += 52; }
 
     y += 6;
     x.font = `500 36px ${FT}`;
