@@ -61,8 +61,8 @@ window.LW_CATALOGO_RESPALDO = [
   ["squishy-comida", "FALSE", "TRUE", "Squishy de comida", "squishies", "79", "", "Paleta, Hamburguesa", "", "", "intercambio, amigos", "", "FALSE", "FALSE", "FALSE", "", "FALSE", ""],
   ["squishy", "FALSE", "TRUE", "Squishy", "squishies", "79", "", "", "", "", "intercambio, amigos", "", "FALSE", "FALSE", "FALSE", "", "FALSE", ""],
   ["squishy-gigante", "FALSE", "TRUE", "Squishy gigante", "squishies", "299", "2", "Santa, Unicornio", "", "", "amigos, pareja", "", "FALSE", "FALSE", "FALSE", "", "FALSE", ""],
-  ["owala", "FALSE", "TRUE", "Vaso Owala", "termos", "249", "0", "Azul con blanco, Rosa, Aqua con rosa, Rosa palo", "", "", "pareja, amigos, oficina", "", "FALSE", "FALSE", "FALSE", "", "FALSE", ""],
-  ["owala-popote", "FALSE", "TRUE", "Vaso Owala con popote", "termos", "199", "0", "Rosa pastel, Aqua, Marino, Azul claro", "", "", "pareja, amigos, oficina", "", "FALSE", "FALSE", "FALSE", "", "FALSE", ""],
+  ["owala", "FALSE", "TRUE", "Vaso Owala + squishy de pan", "termos", "269", "0", "Azul con blanco, Rosa, Aqua con rosa, Rosa palo", "Vaso con boquilla 2 en 1. Incluye un squishy de pan para que llegue como regalo completo.", "", "pareja, amigos, oficina", "", "FALSE", "FALSE", "FALSE", "", "FALSE", ""],
+  ["owala-popote", "FALSE", "TRUE", "Vaso Owala con popote + squishy de pan", "termos", "219", "0", "Rosa pastel, Aqua, Marino, Azul claro", "Vaso con popote. Incluye un squishy de pan para que llegue como regalo completo.", "", "pareja, amigos, oficina", "", "FALSE", "FALSE", "FALSE", "", "FALSE", ""],
   ["taza-osito", "FALSE", "TRUE", "Taza de osito", "termos", "129", "0", "Blanco, Azul", "", "", "intercambio, oficina", "", "FALSE", "FALSE", "FALSE", "", "FALSE", ""],
   ["taza-muneco", "FALSE", "TRUE", "Taza muñeco de nieve", "termos", "129", "", "", "", "", "intercambio, oficina", "", "FALSE", "FALSE", "FALSE", "", "FALSE", ""],
   ["taza-lisa", "FALSE", "TRUE", "Taza lisa", "termos", "99", "0", "Rosa, Blanca", "", "", "intercambio, oficina", "", "FALSE", "FALSE", "FALSE", "", "FALSE", ""],
@@ -73,4 +73,6 @@ window.LW_CATALOGO_RESPALDO = [
   ["kit-taza-glow", "TRUE", "FALSE", "Taza con Summer Fridays", "kits", "299", "4", "", "Taza navideña con un bálsamo de labios Summer Fridays, una pinza para el cabello y una esponja para maquillaje.", "4 piezas", "intercambio, amigos, pareja", "", "TRUE", "TRUE", "FALSE", "Taza Summer Fridays", "TRUE", "taza-lisa, summer-fridays, pinza, beauty-blender"],
   ["peeler", "FALSE", "TRUE", "Peelers (gomitas pelables)", "regalitos", "59", "6", "", "Las gomitas que se pelan. Un antojo para sumar a cualquier regalo.", "", "intercambio, amigos, oficina", "", "FALSE", "TRUE", "FALSE", "Peelers", "FALSE", ""],
   ["peeler-exclusivo", "FALSE", "FALSE", "Peeler exclusivo", "regalitos", "79", "1", "", "Edición que no se consigue fácil. Solo hay uno.", "", "amigos, pareja", "", "FALSE", "TRUE", "FALSE", "Peeler exclusivo", "FALSE", ""],
+  ["squishy-crunchy", "FALSE", "TRUE", "Squishy crunchy", "squishies", "149", "6", "", "Squishy que truena al apretarlo.", "", "intercambio, amigos", "", "FALSE", "TRUE", "FALSE", "Squishy crunchy", "FALSE", ""],
+  ["kit-peelers-crunchy", "FALSE", "FALSE", "Peelers + squishy crunchy", "kits", "189", "6", "", "Un paquete de Peelers (las gomitas que se pelan) y un squishy crunchy.", "2 piezas", "intercambio, amigos", "", "FALSE", "TRUE", "FALSE", "Peelers + crunchy", "TRUE", "peeler, squishy-crunchy"],
 ];
