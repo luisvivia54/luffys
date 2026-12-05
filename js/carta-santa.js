@@ -124,7 +124,7 @@
       `<label class="edad"><input type="radio" name="cs-edad" value="${n}"><span>${n}</span></label>`).join("");
     const deseos = OPCIONES.map((p) =>
       `<button class="deseo" type="button" data-id="${esc(p.id)}" aria-pressed="false">
-        <img src="${esc(p.imagenes[0])}" alt="" width="800" height="800" loading="lazy" decoding="async">
+        <img src="${esc(p.imagenes[0])}" alt="" width="800" height="800" loading="lazy" decoding="async" referrerpolicy="no-referrer">
         <span class="deseo-nombre">${esc(p.nombre)}</span>
         <span class="deseo-sticker" aria-hidden="true"></span>
       </button>`).join("");
@@ -547,6 +547,9 @@
     return new Promise((ok) => {
       const img = new Image();
       img.decoding = "async";
+      // Fotos de otro sitio (Drive): se piden con CORS para que la carta se pueda descargar.
+      // Si el sitio no lo permite, la carta sale sin esa foto en vez de fallar.
+      if (/^https?:/.test(src) && !src.startsWith(location.origin)) img.crossOrigin = "anonymous";
       img.onload = () => ok(img);
       img.onerror = () => ok(null);
       img.src = src;

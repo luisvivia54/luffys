@@ -71,6 +71,28 @@
 
   var esSi = function (v) { return /^(true|verdadero|si|sí|1|x)$/i.test(String(v || "").trim()); };
   var lista = function (v) { return String(v || "").split(",").map(function (s) { return s.trim(); }).filter(Boolean); };
+
+  /* Fotos desde Google Drive: el enlace de "Compartir" (drive.google.com/file/d/ID/view) no es una imagen,
+     así que se convierte en la dirección directa de la foto. El archivo debe estar compartido
+     como "Cualquier persona con el enlace". Otros enlaces (o rutas como img/foto.jpg) se usan tal cual. */
+  var idDeDrive = function (u) {
+    var m = /drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:[^#]*&)?id=|thumbnail\?(?:[^#]*&)?id=)([\w-]{20,})/.exec(u) ||
+      /docs\.google\.com\/uc\?(?:[^#]*&)?id=([\w-]{20,})/.exec(u);
+    return m ? m[1] : "";
+  };
+  var fotoUrl = function (u) {
+    var id = idDeDrive(u);
+    return id ? "https://lh3.googleusercontent.com/d/" + id + "=w1000" : u;
+  };
+  // Si la dirección directa falla, se intenta la miniatura de Drive antes de rendirse.
+  document.addEventListener("error", function (e) {
+    var img = e.target;
+    if (!img || img.tagName !== "IMG" || img.dataset.reintento) return;
+    var m = /lh3\.googleusercontent\.com\/d\/([\w-]{20,})/.exec(img.src);
+    if (!m) return;
+    img.dataset.reintento = "1";
+    img.src = "https://drive.google.com/thumbnail?id=" + m[1] + "&sz=w1000";
+  }, true);
   // Acepta "1100", "$1,100" o "1.100,00" (formato de España/México en la hoja)
   var numero = function (v) {
     var s = String(v || "").replace(/[^0-9.,\-]/g, "");
@@ -101,7 +123,7 @@
       cab.forEach(function (k, n) { r[k] = (f[n] || "").trim(); });
       return r;
     }).filter(function (r) { return r.id && r.nombre; }).map(function (r) {
-      var imgs = lista(r.imagenes);
+      var imgs = lista(r.imagenes).map(fotoUrl);
       return {
         id: r.id,
         nombre: r.nombre,
@@ -225,7 +247,7 @@
   }
 
   function imgHTML(src, alt, extra) {
-    return '<img src="' + esc(src) + '" alt="' + esc(alt) + '" width="800" height="800" ' + (extra || 'loading="lazy"') + ' decoding="async">';
+    return '<img src="' + esc(src) + '" alt="' + esc(alt) + '" width="800" height="800" ' + (extra || 'loading="lazy"') + ' decoding="async" referrerpolicy="no-referrer">';
   }
 
   /** Botón principal de cada producto. */
