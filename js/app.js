@@ -289,7 +289,7 @@
         "</a>" +
         '<div class="kit-cuerpo">' +
           '<h3 class="kit-nombre"><a href="#producto-' + esc(p.id) + '" data-abrir="' + esc(p.id) + '">' + esc(p.nombre) + "</a></h3>" +
-          '<p class="kit-incluye">Incluye: ' + esc(incluye) + "</p>" +
+          (incluye ? '<p class="kit-incluye">Incluye: ' + esc(incluye) + "</p>" : "") +
           '<div class="kit-precios"><span class="precio precio--grande">' + precio(p.precio) + "</span>" +
             (antes > p.precio ? '<span class="precio-antes">por separado ' + precio(antes) + '</span><span class="ahorro">Ahorras ' + precio(ahorro(p)) + "</span>" : "") +
           "</div>" +
