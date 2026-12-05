@@ -26,7 +26,9 @@ window.LW_CONFIG = {
 
   contacto: {
     telefono: "5591094257", // 10 dígitos, sin espacios
-    whatsapp: "525591094257", // 52 + 10 dígitos, sin "+" ni espacios
+    // Celulares de México en WhatsApp: 521 + 10 dígitos. Con solo "52" algunos iPhone
+    // dicen que el número "no está en WhatsApp".
+    whatsapp: "5215591094257",
     instagram: "", // usuario sin @ (vacío = no se muestra)
     tiktok: "", // usuario sin @ (vacío = no se muestra)
     horario: "Te respondemos por WhatsApp",

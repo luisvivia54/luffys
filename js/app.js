@@ -228,7 +228,7 @@
     envoltura: SALUDO + " Quiero mi pedido con envoltura de regalo.",
     comprobante: SALUDO + " Ya hice mi transferencia. Aquí va mi comprobante para apartar mi pedido.",
     entrega: SALUDO + " Quiero acordar mi entrega. Me queda mejor en (Tec CCM, Del Valle, Mitikah o Perisur): ",
-    foto: SALUDO + " Vi esta foto en su página y me interesa: ",
+    resena: SALUDO + " Ya me llegó mi regalito y les mando una foto. Sí pueden publicarla en su página:",
   };
 
   /* ---------- 3. Componentes ---------- */
@@ -403,10 +403,11 @@
     $("#politica").innerHTML = CFG.politicaCambios.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("");
   }
 
-  /* ---------- Carrusel de fotos (pestaña "Carrusel" de la hoja) ----------
-     Columnas: publicar · foto · titulo · texto · producto · boton
-     foto = enlace de Drive (o vacío para usar la foto del producto).
-     producto = id de "Catálogo web": el botón abre su ficha. */
+  /* ---------- Carrusel de clientes (pestaña "Carrusel" de la hoja) ----------
+     Fotos REALES de regalos ya entregados, publicadas con permiso.
+     Columnas: publicar · foto · nombre · texto · producto
+     foto = enlace de Drive (obligatorio) · nombre = cómo firmar ("Ana y su familia")
+     texto = lo que dijeron · producto = id de "Catálogo web" (opcional, abre su ficha) */
   var cargaFotos = (function () {
     var url = CFG.catalogo && CFG.catalogo.carruselCsvUrl;
     if (!url || !window.fetch) return Promise.resolve(null);
@@ -414,7 +415,7 @@
     var t = setTimeout(function () { if (ctrl) ctrl.abort(); }, 5000);
     return fetch(url, { cache: "no-store", signal: ctrl ? ctrl.signal : undefined })
       .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
-      .then(function (txt) { clearTimeout(t); var f = parseCSV(txt); return filasAFotos(f).length ? f : null; })
+      .then(function (txt) { clearTimeout(t); var f = parseCSV(txt); return f.some(function (x) { return clave(x[0]) === "publicar"; }) ? f : null; })
       .catch(function (err) { clearTimeout(t); console.warn("[Luffy's Workshop] No se pudo leer el carrusel, uso la copia de respaldo.", err); return null; });
   })();
 
@@ -426,30 +427,38 @@
       var r = {};
       cab.forEach(function (k, n) { r[k] = (f[n] || "").trim(); });
       return r;
-    }).filter(function (r) { return esSi(r.publicar) && (r.foto || r.producto) && (r.titulo || r.foto); });
+    }).filter(function (r) { return esSi(r.publicar) && r.foto; });
   }
 
   function renderFotos(filas) {
     var cont = $("#fotos");
+    var seccion = $("#confianza");
     var fotos = filasAFotos(filas || window.LW_CARRUSEL_RESPALDO || []).map(function (r) {
       var p = r.producto ? porId.get(r.producto) : null;
-      var foto = r.foto ? fotoUrl(r.foto.split(",")[0].trim()) : p ? p.imagenes[0] : "";
-      return { foto: foto || "img/envoltura.svg", titulo: r.titulo || (p ? p.nombre : ""), texto: r.texto, boton: r.boton, p: p && p.publicar && p.precio > 0 ? p : null };
+      return { foto: fotoUrl(r.foto.split(",")[0].trim()), nombre: r.nombre, texto: r.texto, p: p && p.publicar && p.precio > 0 ? p : null };
     });
-    var seccion = $("#confianza");
-    if (!fotos.length) { cont.hidden = true; $("#fotos-puntos").hidden = true; $$(".carrusel-ctrl", seccion).forEach(function (c) { c.hidden = true; }); return; }
+    var vacio = $("#fotos-vacio");
+    if (!fotos.length) {
+      cont.hidden = true; $("#fotos-puntos").hidden = true;
+      $$(".carrusel-ctrl", seccion).forEach(function (c) { c.hidden = true; });
+      vacio.hidden = false;
+      return;
+    }
+    vacio.hidden = true;
     cont.innerHTML = fotos.map(function (f, i) {
-      var accion = f.p
-        ? '<a class="btn btn--chico" href="#producto-' + esc(f.p.id) + '" data-abrir="' + esc(f.p.id) + '">' + esc(f.boton || "Verlo") + " · " + precio(f.p.precio) + "</a>"
-        : f.boton ? '<a class="btn btn--chico" href="' + esc(waLink(MENSAJES.foto + f.titulo)) + '" target="_blank" rel="noopener">' + esc(f.boton) + "</a>" : "";
+      var alt = "Foto de " + (f.nombre || "un cliente") + (f.p ? " con " + f.p.nombre : "");
       return '<figure class="foto" role="group" aria-roledescription="foto" aria-label="' + (i + 1) + " de " + fotos.length + '">' +
-        '<div class="media">' + imgHTML(f.foto, f.titulo, i < 2 ? 'loading="eager"' : 'loading="lazy"') + "</div>" +
-        '<figcaption>' + (f.titulo ? "<h3>" + esc(f.titulo) + "</h3>" : "") + (f.texto ? "<p>" + esc(f.texto) + "</p>" : "") + accion + "</figcaption></figure>";
+        '<div class="media">' + imgHTML(f.foto, alt, i < 2 ? 'loading="eager"' : 'loading="lazy"') + "</div>" +
+        "<figcaption>" + (f.texto ? "<blockquote><p>" + esc(f.texto) + "</p></blockquote>" : "") +
+        (f.nombre ? '<p class="foto-quien">' + esc(f.nombre) + "</p>" : "") +
+        (f.p ? '<a class="foto-producto" href="#producto-' + esc(f.p.id) + '" data-abrir="' + esc(f.p.id) + '">Le regalaron: ' + esc(f.p.nombre) + "</a>" : "") +
+        "</figcaption></figure>";
     }).join("");
     marcarImagenes(cont);
     $("#fotos-puntos").innerHTML = fotos.length > 1 ? fotos.map(function (f, i) {
       return '<button type="button" class="punto" data-foto-ir="' + i + '" aria-label="Ver foto ' + (i + 1) + '" aria-current="' + (i === 0) + '"></button>';
     }).join("") : "";
+    if (fotos.length < 2) $$(".carrusel-ctrl", seccion).forEach(function (c) { c.hidden = true; });
   }
 
   function prepararFotos() {
@@ -483,7 +492,25 @@
 
   /* El botón flotante de WhatsApp se esconde mientras los botones del inicio están a la vista
      (para que no tape "Ver regalos") y cuando el pie de página ya tiene el suyo. */
+  /* La insignia "Powered by Netlify" (planes gratis) se agrega sola abajo a la derecha.
+     Si aparece, subimos el botón flotante para que no se encimen. */
+  function vigilarInsignia() {
+    var revisar = function () {
+      var hay = Array.prototype.some.call(document.body.children, function (el) {
+        var t = el.tagName;
+        if (t !== "IFRAME" && t.indexOf("-") < 0 && !/netlify/i.test(el.id + " " + el.className)) return false;
+        if (/netlify/i.test(t + " " + el.id + " " + el.className + " " + (el.getAttribute("src") || "") + " " + (el.getAttribute("title") || ""))) return true;
+        var cs = getComputedStyle(el);
+        return cs.position === "fixed" && parseFloat(cs.bottom) < 60 && t === "IFRAME";
+      });
+      document.documentElement.classList.toggle("con-insignia", hay);
+    };
+    revisar();
+    if (window.MutationObserver) new MutationObserver(revisar).observe(document.body, { childList: true });
+  }
+
   function prepararFlotante() {
+    vigilarInsignia();
     var fab = $(".wa-flotante");
     var vigilar = [$(".hero-ctas"), $(".pie")].filter(Boolean);
     if (!fab || !window.IntersectionObserver) return;

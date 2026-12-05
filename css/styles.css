@@ -530,9 +530,13 @@ html[data-decoracion="off"] .badge { clip-path: none; border-radius: 0 8px 8px 0
 .foto .media { aspect-ratio: 4 / 5; }
 .foto .media img { width: 100%; height: 100%; object-fit: cover; }
 .foto figcaption { display: grid; gap: 6px; padding: 14px 16px 18px; }
-.foto h3 { font-size: 1.125rem; line-height: 1.25; }
-.foto p { color: var(--tinta-suave); font-size: .9375rem; }
-.foto .btn { justify-self: start; margin-top: 6px; }
+.foto blockquote { margin: 0; font-size: 1rem; line-height: 1.45; }
+.foto blockquote p::before { content: "\201C"; }
+.foto blockquote p::after { content: "\201D"; }
+.foto-quien { font-weight: 800; color: var(--pino); }
+.foto-producto { justify-self: start; font-size: .875rem; font-weight: 700; color: var(--rojo); text-underline-offset: 3px; padding: 6px 0; }
+.fotos-vacio { display: grid; gap: 14px; justify-items: start; padding: 20px; margin-bottom: 20px; border-radius: var(--r-caja); background: var(--crema); }
+.fotos-vacio p { max-width: 52ch; color: var(--tinta-suave); }
 .fotos-puntos { display: flex; justify-content: center; gap: 4px; padding: 6px 0 26px; }
 .punto { position: relative; width: 28px; height: 28px; border: 0; padding: 0; background: none; cursor: pointer; }
 .punto::before { content: ""; position: absolute; inset: 9px; border-radius: 6px; background: var(--linea); transition: inset .3s, background-color .3s; }
@@ -598,6 +602,9 @@ html[data-decoracion="off"] .badge { clip-path: none; border-radius: 0 8px 8px 0
   #ficha-cta { position: sticky; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 2; box-shadow: 0 10px 24px -10px rgba(142, 15, 35, .6), 0 0 0 6px var(--marfil); }
 }
 body.sin-scroll { overflow: hidden; }
+html:has(body.sin-scroll) { overflow: hidden; }
+/* Si Netlify pone su insignia abajo a la derecha, el botón "Pedir" se sube para no quedar debajo */
+html.con-insignia .wa-flotante { bottom: calc(max(16px, env(safe-area-inset-bottom)) + 64px); }
 
 /* ---------- 23. Responsivo ---------- */
 @media (min-width: 600px) {

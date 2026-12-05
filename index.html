@@ -383,13 +383,13 @@
       </div>
     </section>
 
-    <!-- 13. FOTOS (carrusel editable desde la pestaña "Carrusel" de la hoja) + política de cambios -->
+    <!-- 13. FOTOS DE CLIENTES (carrusel editable desde la pestaña "Carrusel" de la hoja) + política de cambios -->
     <section class="seccion" id="confianza" aria-labelledby="conf-titulo">
       <div class="contenedor">
         <div class="seccion-cabeza seccion-cabeza--fila">
           <div>
-            <h2 id="conf-titulo">Míralos de cerca</h2>
-            <p>Fotos de lo que tenemos hoy en el taller.</p>
+            <h2 id="conf-titulo">Regalitos que ya llegaron a su casa</h2>
+            <p>Fotos reales de clientes, publicadas con su permiso.</p>
           </div>
           <div class="carrusel-ctrl">
             <button class="redondo" type="button" data-fotos="-1" aria-label="Foto anterior"><svg class="ico" aria-hidden="true"><use href="#i-izq"/></svg></button>
@@ -397,10 +397,13 @@
           </div>
         </div>
       </div>
-      <div class="fotos" id="fotos" tabindex="0" aria-roledescription="carrusel" aria-label="Fotos de los regalos"></div>
+      <div class="fotos" id="fotos" tabindex="0" aria-roledescription="carrusel" aria-label="Fotos de clientes con sus regalos"></div>
       <div class="fotos-puntos" id="fotos-puntos" role="group" aria-label="Elegir foto"></div>
       <div class="contenedor">
-
+        <div class="fotos-vacio" id="fotos-vacio" hidden>
+          <p>Todavía estamos juntando las primeras fotos. Si ya te llegó tu regalito, mándanos una foto y, con tu permiso, la ponemos aquí.</p>
+          <a class="btn" data-wa="resena" href="#" target="_blank" rel="noopener">Mandar mi foto</a>
+        </div>
         <div class="politica">
           <h3>Política de cambios</h3>
           <ul id="politica"></ul>

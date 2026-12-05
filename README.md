@@ -96,31 +96,11 @@ Se abre desde el banner del hero, el menú, el pie o el enlace directo `tu-domin
 
 `guardarCarta()` en `js/carta-santa.js` manda cada carta como JSON a `cartaSanta.endpoint`. Si lo dejas vacío, no se guarda nada y solo se abre WhatsApp. La pestaña **Cartas** de tu hoja ya tiene las columnas; solo falta el script. El nombre del niño no se guarda: solo viaja en el WhatsApp.
 
-1. Abre tu hoja *Luffys_Workshop_organizado* y entra a *Extensiones → Apps Script*.
-2. Pega este código y guarda:
-
-```js
-const HOJA = "Cartas";
-
-function doPost(e) {
-  const d = JSON.parse(e.postData.contents);
-  if (!d.consentimientos || !d.consentimientos.cartaPorWhatsApp) {
-    return ContentService.createTextOutput("sin consentimiento");
-  }
-  const hoja = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(HOJA);
-  const deseos = d.deseos.map((x) => x.nombre).slice(0, 5);
-  while (deseos.length < 5) deseos.push("");
-  hoja.appendRow([
-    new Date(d.fecha), d.id, d.nino.edad, ...deseos, d.algoMas,
-    d.adulto.zona, d.adulto.presupuesto, d.adulto.parentesco,
-    d.adulto.nombre, String(d.adulto.whatsapp), d.consentimientos.promociones ? "Sí" : "No",
-  ]);
-  return ContentService.createTextOutput("ok");
-}
-```
-
-3. *Implementar → Nueva implementación → Aplicación web*. Ejecutar como: tú. Quién tiene acceso: cualquier usuario.
-4. Copia la URL que termina en `/exec` y pégala en `config.js → cartaSanta.endpoint`.
+1. Abre la hoja y entra a *Extensiones → Apps Script*.
+2. Borra lo que haya y pega el código de `apps-script/Cartas.gs`. Guarda.
+3. Arriba elige la función `probar` y toca *Ejecutar*. Google pide permiso: *Revisar permisos → tu cuenta → Configuración avanzada → Ir a (proyecto) → Permitir*. Debe aparecer una fila "PRUEBA" en la pestaña Cartas (bórrala).
+4. *Implementar → Nueva implementación → ⚙ Aplicación web*. Ejecutar como: **yo**. Quién tiene acceso: **cualquier usuario**. *Implementar*.
+5. Copia la URL que termina en `/exec` y pégala en `config.js → cartaSanta.endpoint`.
 
 La URL es pública: el formulario tiene un campo trampa contra bots, pero no guardes en esa hoja nada más que lo necesario y bórrala al terminar la temporada.
 
